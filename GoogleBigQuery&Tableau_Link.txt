@@ -1,0 +1,16 @@
+1.	Link dữ liệu tại BigQuery 
+
+Dữ liệu đầy đủ: 
+https://console.cloud.google.com/bigquery?ws=!1m5!1m4!4m3!1sraw-data-477801!2suse_data_jobs!3sstandardized_data_dw_monthly
+
+Dữ liệu có cấu trúc: 
+https://console.cloud.google.com/bigquery?ws=!1m5!1m4!4m3!1sraw-data-477801!2suse_data_jobs!3smerged_jobs
+
+2.	Link Tableau 
+
+https://public.tableau.com/app/profile/y.nhu/viz/Cap2_Data-Related_Jobs/CAP2 
+
+
+
+
+

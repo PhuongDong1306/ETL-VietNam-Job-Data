@@ -1,0 +1,100 @@
+bảng Companies
+
+CREATE OR REPLACE TABLE `use_data_jobs.companies_monthly_new` AS
+SELECT
+  string_field_0 AS company_id,
+  string_field_1 AS company
+FROM `use_data_jobs.companies_monthly`;
+
+
+DROP TABLE `use_data_jobs.companies_monthly`;
+
+ALTER TABLE `use_data_jobs.companies_monthly_new`
+RENAME TO `companies_monthly`;
+
+
+bảng Addresses
+
+CREATE OR REPLACE TABLE `use_data_jobs.addresses_monthly_new` AS
+SELECT
+  string_field_0 AS address_id,
+  string_field_1 AS address_name
+FROM `use_data_jobs.addresses_monthly`;
+
+
+DROP TABLE `use_data_jobs.addresses_monthly`;
+
+ALTER TABLE `use_data_jobs.addresses_monthly_new`
+RENAME TO `addresses_monthly`;
+
+
+bảng Salaries
+
+CREATE OR REPLACE TABLE `use_data_jobs.salaries_monthly_new` AS
+SELECT
+  string_field_0 AS salary_id,
+  string_field_1 AS salary_list,
+  string_field_2 AS salary_min,
+  string_field_3 AS salary_max
+FROM `use_data_jobs.salaries_monthly`;
+
+
+DROP TABLE `use_data_jobs.salaries_monthly`;
+
+ALTER TABLE `use_data_jobs.salaries_monthly_new`
+RENAME TO `salaries_monthly`;
+
+
+bảng Job Descriptions
+
+CREATE OR REPLACE TABLE `use_data_jobs.job_descriptions_monthly_new` AS
+SELECT
+  string_field_0 AS desc_id,
+  string_field_1 AS job_id,
+  string_field_2 AS skills,
+  string_field_3 AS soft_skills,
+  string_field_4 AS foreign_languages,
+  string_field_5 AS benefits
+FROM `use_data_jobs.job_descriptions_monthly`;
+
+DROP TABLE `use_data_jobs.job_descriptions_monthly`;
+
+ALTER TABLE `use_data_jobs.job_descriptions_monthly_new`
+RENAME TO `job_descriptions_monthly`;
+
+
+
+Tạo bảng merged từ 5 bảng
+CREATE OR REPLACE TABLE `use_data_jobs.merged_jobs` AS
+SELECT 
+    j.*,
+    jd.* EXCEPT(job_id),
+    c.* EXCEPT(company_id),
+    a.* EXCEPT(address_id),
+    s.* EXCEPT(salary_id)
+FROM `use_data_jobs.jobs_monthly` j
+LEFT JOIN `use_data_jobs.job_descriptions_monthly` jd
+    ON jd.job_id = j.job_id
+LEFT JOIN `use_data_jobs.companies_monthly` c
+    ON j.company_id = c.company_id
+LEFT JOIN `use_data_jobs.addresses_monthly` a
+    ON j.address_id = a.address_id
+LEFT JOIN `use_data_jobs.salaries_monthly` s
+    ON j.salary_id = s.salary_id;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
